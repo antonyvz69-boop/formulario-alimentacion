@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Solicitud de Alimentación</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background-color: #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      border-radius: 12px;
+      padding: 30px;
+      position: relative;
+    }
+
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #4e342e;
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 5px;
+      margin-top: 30px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    input[type="submit"] {
+      background-color: #2e7d32;
+      color: white;
+      border: none;
+      margin-top: 25px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #1b5e20;
+    }
+
+    .fecha-section {
+      background-color: #e8f5e9;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.9em;
+      color: #777;
+      margin-top: 30px;
+    }
+
+    .mensaje-exito {
+      display: none;
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #c8e6c9;
+      color: #2e7d32;
+      padding: 10px 20px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      font-weight: bold;
+      z-index: 10;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="mensaje-exito" id="mensajeExito">✅ Solicitud enviada correctamente</div>
+
+    <h1>Solicitud de Alimentación</h1>
+
+    <form id="formulario" action="https://script.google.com/macros/s/AKfycbwCPtZm3q_5l5p8DLRkBfmxOThAOcR6Q4X1dzA-_egYiJsSPtXiqwmHuKbMZuTVH0ZAqQ/exec" method="POST">
+      <div class="fecha-section">
+        <label for="fecha">📅 Fecha de Solicitud:</label>
+        <input type="date" id="fecha" name="fecha" required>
+      </div>
+
+      <h2>👤 Datos del Solicitante</h2>
+
+      <label for="dni">DNI:</label>
+      <input type="text" id="dni" name="dni" maxlength="8" required>
+
+      <label for="nombre">Nombre y Apellido:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <h2>🍽️ Detalles de la Solicitud</h2>
+
+      <label for="comida">Tipo de Comida:</label>
+      <select id="comida" name="comida" required>
+        <option value="">-- Seleccionar --</option>
+        <option value="Desayuno">Desayuno</option>
+        <option value="Almuerzo">Almuerzo</option>
+        <option value="Cena">Cena</option>
+        <option value="Lonche">Lonche</option>
+      </select>
+
+      <label for="cantidad">Cantidad:</label>
+      <input type="number" id="cantidad" name="cantidad" min="1" required>
+
+      <label for="centro">Centro de Costo:</label>
+      <input type="text" id="centro" name="centro" required>
+
+      <label for="actividad">Actividad:</label>
+      <input type="text" id="actividad" name="actividad" required>
+
+      <input type="submit" value="Enviar Solicitud">
+    </form>
+
+    <div class="footer">
+      © 2025 Transporte Operativo | Diseño por Antony & Copilot
+    </div>
+  </div>
+
+  <script>
+    const formulario = document.getElementById("formulario");
+    const mensaje = document.getElementById("mensajeExito");
+
+    formulario.addEventListener("submit", function(e) {
+      e.preventDefault();
+      fetch(formulario.action, {
+        method: "POST",
+        body: new FormData(formulario)
+      }).then(response => {
+        if (response.ok) {
+          mensaje.style.display = "block";
+          setTimeout(() => {
+            mensaje.style.display = "none";
+          }, 3000);
+          formulario.reset();
+        } else {
+          alert("❌ Error al enviar. Intenta nuevamente.");
+        }
+      });
+    });
+  </script>
+</body>
+</html>
